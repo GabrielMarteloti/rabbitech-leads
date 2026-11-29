@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLeads } from './hooks/useLeads';
 import { FiltroStatus } from './components/FiltroStatus';
+import { FormularioLead } from './components/FormularioLead';
 import { TabelaLeads } from './components/TabelaLeads';
 import { Paginacao } from './components/Paginacao';
 import { MensagemErro } from './components/MensagemErro';
@@ -16,9 +17,16 @@ function App() {
     setPagina(1);
   }
 
+  function aoCadastrar() {
+    setPagina(1);
+    tentarDeNovo();
+  }
+
   return (
     <main>
       <h1>Leads</h1>
+
+      <FormularioLead onCadastrado={aoCadastrar} />
 
       <FiltroStatus status={status} onMudarStatus={mudarStatus} />
 

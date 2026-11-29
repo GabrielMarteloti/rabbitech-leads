@@ -70,7 +70,6 @@ button:disabled {
   margin: 0 0 8px;
 }
 
-
 .filtro {
   display: inline-block;
   margin-bottom: 16px;
@@ -83,3 +82,57 @@ button:disabled {
   border-radius: 6px;
 }
 
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin-bottom: 32px;
+  padding: 20px;
+  border: 1px solid #e2ded5;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.formulario h2,
+.formulario .erro,
+.formulario .sucesso,
+.formulario button {
+  grid-column: 1 / -1;
+}
+
+.formulario h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formulario input,
+.formulario select {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #b9b3a6;
+  border-radius: 6px;
+}
+
+.formulario [aria-invalid='true'] {
+  border-color: #c0392b;
+}
+
+.formulario button {
+  justify-self: start;
+}
+
+.erro-campo {
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+.sucesso {
+  margin: 0;
+  color: #1e7a3c;
+}
