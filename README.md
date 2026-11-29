@@ -35,28 +35,42 @@ Esta imagem foi gerada por um script de teste automatizado (Playwright), executa
 
 ## Requisitos
 
-- Node.js **20.19.0 ou superior**
-- A API do desafio (`rabbitech-api/`), que não faz parte deste repositório
+- Node.js **20.19 ou superior dentro da versão 20**, **22.13 ou superior**, ou **24 ou superior** (exigência do Vite 8 e do ESLint 10; as versões 21 e 22.0 a 22.12 não funcionam). O projeto foi desenvolvido e testado no Node 26.
+- Git, para clonar o repositório.
+- A API do desafio (`rabbitech-api/`), que não faz parte deste repositório.
+
+Para conferir a versão do Node: `node -v`.
 
 ## Como executar
 
-**1. Suba a API** (em um terminal, na pasta da API):
+**1. Suba a API** (em um terminal, dentro da pasta onde a API foi extraída):
 
 ```bash
 cd rabbitech-api
 node src/server.js
 ```
 
-Ela sobe em `http://localhost:3001`. Para conferir: abra `http://localhost:3001/health`.
+A API não tem dependências, então não precisa de `npm install`. Ela sobe em `http://localhost:3001`; para conferir, abra `http://localhost:3001/health`. Deixe esse terminal aberto.
 
-**2. Rode o projeto** (em outro terminal, na pasta deste repositório):
+**2. Clone e rode o projeto** (em outro terminal):
 
 ```bash
+git clone https://github.com/GabrielMarteloti/rabbitech-leads.git
+cd rabbitech-leads
 npm install
 npm run dev
 ```
 
-Abra o endereço exibido no terminal (normalmente `http://localhost:5173`).
+Abra o endereço exibido no terminal (normalmente `http://localhost:5173`; se essa porta estiver ocupada, o Vite usa outra, como a 5174, e tudo continua funcionando).
+
+**Se algo der errado:**
+
+| Sintoma | Causa provável |
+|---|---|
+| A tela mostra "Não foi possível conectar à API" | A API não está rodando, ou não está na porta 3001 |
+| Aparece "Falha temporária no servidor. Tente novamente." de vez em quando | É a falha proposital da API (cerca de 10% das chamadas); use **Tentar de novo** |
+| `npm install` ou `npm run dev` reclama da versão do Node | Atualize o Node para uma das versões em [Requisitos](#requisitos) |
+| A API não sobe e mostra `EADDRINUSE` | A porta 3001 já está em uso por outro programa |
 
 **Outros comandos:**
 
@@ -66,10 +80,11 @@ Abra o endereço exibido no terminal (normalmente `http://localhost:5173`).
 | `npm run lint` | Roda o ESLint |
 | `npx tsc -b` | Só a verificação de tipos |
 
-> O endereço da API está em `src/api/leads.ts` (`API_URL = 'http://localhost:3001'`).
+> O endereço da API está em `src/api/leads.ts` (`API_URL = 'http://localhost:3001'`). Se a API for iniciada em outra porta (variável `PORT`), é preciso ajustar essa constante.
 >
-> Para testar sem as falhas propositais da API no **Windows (PowerShell)**, use `$env:FAIL_RATE=0; node src/server.js`
-> (o script `npm run start:estavel` da API usa sintaxe de Linux/macOS). A tela foi feita para funcionar com a API no modo padrão, **com** as falhas.
+> A tela foi feita para funcionar com a API no modo padrão, **com** as falhas. Para testar sem as falhas propositais:
+> - Linux/macOS: `npm run start:estavel` (na pasta da API);
+> - Windows (PowerShell): `$env:FAIL_RATE=0; node src/server.js` (o script `start:estavel` usa sintaxe de Linux/macOS e não funciona no Windows). A variável continua valendo naquele terminal; para voltar ao modo padrão, abra um terminal novo.
 
 ## Estrutura
 
@@ -115,7 +130,7 @@ src/
 
 ## Como testei
 
-Testes manuais no navegador, com a API no modo padrão:
+Testes manuais no navegador, com a API no modo padrão (os números abaixo são os da API recém-iniciada; cadastrar leads altera os totais):
 
 - Listagem: 42 leads em 5 páginas; botões desabilitados na primeira e na última página.
 - Filtro: Novo (18), Em contato (19), Convertido (5); a partir da página 3, ao trocar o filtro, a tela volta para a página 1.
@@ -125,7 +140,7 @@ Testes manuais no navegador, com a API no modo padrão:
 
 ## Limitações e próximos passos
 
-- Não há testes automatizados; os testes foram manuais.
+- Não há testes automatizados no repositório; os testes foram manuais. O script usado para gerar a print das requisições canceladas não faz parte do projeto.
 - O endereço da API está fixo no código; poderia vir de uma variável de ambiente (`VITE_API_URL`).
 - O telefone é validado só como obrigatório, sem máscara nem formato.
 - Os leads cadastrados ficam na memória da API e somem quando ela é reiniciada (comportamento da API fornecida).
