@@ -10,3 +10,62 @@ main {
   margin: 0 auto;
   padding: 24px;
 }
+
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border: 1px solid #1b2433;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  transition: opacity 0.2s;
+}
+
+.tabela th,
+.tabela td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2ded5;
+  text-align: left;
+}
+
+.tabela th {
+  background: #1b2433;
+  color: #ffffff;
+}
+
+.tabela.esmaecida {
+  opacity: 0.5;
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.aviso {
+  color: #525b6b;
+}
+
+.erro {
+  padding: 12px 16px;
+  border: 1px solid #c0392b;
+  border-radius: 6px;
+  background: #fbe3e1;
+}
+
+.erro p {
+  margin: 0 0 8px;
+}
