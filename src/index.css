@@ -69,3 +69,17 @@ button:disabled {
 .erro p {
   margin: 0 0 8px;
 }
+
+
+.filtro {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.filtro select {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #1b2433;
+  border-radius: 6px;
+}
+

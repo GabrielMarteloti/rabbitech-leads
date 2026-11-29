@@ -1,16 +1,26 @@
 import { useState } from 'react';
 import { useLeads } from './hooks/useLeads';
+import { FiltroStatus } from './components/FiltroStatus';
 import { TabelaLeads } from './components/TabelaLeads';
 import { Paginacao } from './components/Paginacao';
 import { MensagemErro } from './components/MensagemErro';
+import type { StatusLead } from './types/lead';
 
 function App() {
   const [pagina, setPagina] = useState(1);
-  const { dados, carregando, erro, tentarDeNovo } = useLeads(pagina, null);
+  const [status, setStatus] = useState<StatusLead | null>(null);
+  const { dados, carregando, erro, tentarDeNovo } = useLeads(pagina, status);
+
+  function mudarStatus(novoStatus: StatusLead | null) {
+    setStatus(novoStatus);
+    setPagina(1);
+  }
 
   return (
     <main>
       <h1>Leads</h1>
+
+      <FiltroStatus status={status} onMudarStatus={mudarStatus} />
 
       <section aria-busy={carregando}>
         {carregando && <p className="aviso">Carregando leads…</p>}
@@ -23,6 +33,7 @@ function App() {
             <Paginacao
               pagina={pagina}
               totalPaginas={dados.totalPages}
+              totalLeads={dados.total}
               onMudarPagina={setPagina}
             />
           </>
